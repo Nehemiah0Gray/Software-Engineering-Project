@@ -1,0 +1,52 @@
+<!-- Account Controls -->
+      <div id="loggedOutNav" class="auth-nav">
+        <button id="openLoginBtn" class="btn-outline">Log In</button>
+        <button id="openRegisterBtn" class="btn-primary">Sign Up</button>
+      </div>
+
+      <div id="loggedInNav" class="auth-nav hidden">
+        <button id="toggleSavedViewBtn" class="btn-outline">
+          &#9733; Saved (<span id="savedCount">0</span>)
+        </button>
+        <span class="user-badge">Hi, <strong id="navUsername">User</strong></span>
+        <button id="logoutBtn" class="btn-outline">Log Out</button>
+      </div>
+
+<!-- Modal: Account Login / Register -->
+  <div id="authModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card auth-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge-cat">TechDeals Account</span>
+          <h2 id="authModalTitle">Log In</h2>
+          <p id="authModalSub" class="modal-sub">Save deals to your personal watchlist across sessions.</p>
+        </div>
+        <button id="closeAuthModalBtn" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="authForm" class="modal-body auth-form">
+        <div id="usernameFieldGroup" class="form-group hidden">
+          <label for="authUsername">Username</label>
+          <input type="text" id="authUsername" placeholder="e.g., HardwareHunter" />
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="At least 6 characters" />
+        </div>
+
+        <p id="authErrorMsg" class="auth-error hidden"></p>
+
+        <button type="submit" id="authSubmitBtn" class="btn-primary full-width">Log In</button>
+
+        <p class="auth-switch">
+          <span id="authSwitchPrompt">Don't have an account?</span>
+          <button type="button" id="switchAuthModeBtn" class="link-btn">Create one</button>
+        </p>
+      </form>
+    </div>
