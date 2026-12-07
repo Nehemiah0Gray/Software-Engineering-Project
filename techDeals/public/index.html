@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechDeals | Live Amazon RapidAPI Hardware Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="logo-icon">TD</div>
+      <div>
+        <h1>TechDeals <span class="badge-beta">RapidAPI Live</span></h1>
+        <p class="subtitle">Hardware Deal, Benchmark &amp; Sales Telemetry</p>
+      </div>
+    </div>
+
+    <div class="api-telemetry">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>RapidAPI Bridge: <strong>Active</strong></span>
+      </div>
+      <div class="status-pill secondary">
+        <span>Last Fetch: <strong id="lastSyncTime">Pending...</strong></span>
+      </div>
+      <button id="refreshApiBtn" class="btn-outline">
+        &#8635; Fetch Live Deals
+      </button>
+
+      <!-- Account Controls -->
+      <div id="loggedOutNav" class="auth-nav">
+        <button id="openLoginBtn" class="btn-outline">Log In</button>
+        <button id="openRegisterBtn" class="btn-primary">Sign Up</button>
+      </div>
+
+      <div id="loggedInNav" class="auth-nav hidden">
+        <button id="toggleSavedViewBtn" class="btn-outline">
+          &#9733; Saved (<span id="savedCount">0</span>)
+        </button>
+        <span class="user-badge">Hi, <strong id="navUsername">User</strong></span>
+        <button id="logoutBtn" class="btn-outline">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar">
+      <div class="search-box">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Type a search query and press Enter (e.g., DDR5 32GB RAM, RTX 5070, Ryzen 7)..." 
+        />
+      </div>
+
+      <div class="filter-group">
+        <select id="categoryFilter" aria-label="Category Preset">
+          <option value="RAM">Preset: DDR5 Memory (RAM)</option>
+          <option value="GPU">Preset: Graphics Cards (GPU)</option>
+          <option value="CPU">Preset: Processors (CPU)</option>
+          <option value="SSD">Preset: NVMe Storage (SSD)</option>
+        </select>
+
+        <select id="sortFilter" aria-label="Sort Deals">
+          <option value="discount">Sort: Highest % Discount</option>
+          <option value="value">Sort: Best Benchmark / Dollar</option>
+          <option value="priceAsc">Sort: Price Low to High</option>
+          <option value="sales">Sort: Est. Monthly Volume</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="dealsGrid" class="deals-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Modal: Multi-Retailer Price Check & Store Links -->
+  <div id="trendModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategoryBadge" class="badge-cat">RAM</span>
+          <h2 id="modalTitle">Component Name</h2>
+          <p id="modalSubtitle" class="modal-sub">ASIN | Benchmark</p>
+        </div>
+        <button id="closeModalBtn" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="panel">
+          <h3>Cross-Retailer Price Check</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Retailer</th>
+                <th>Price</th>
+                <th>Availability</th>
+                <th>Store Link</th>
+              </tr>
+            </thead>
+            <tbody id="retailerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-price-summary">
+          <span>Live Amazon Price: <strong id="modalAmazonPrice">$0.00</strong></span>
+        </div>
+        <a id="modalAmazonLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-amazon">
+          Open Product on Amazon &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Account Login / Register -->
+  <div id="authModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card auth-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge-cat">TechDeals Account</span>
+          <h2 id="authModalTitle">Log In</h2>
+          <p id="authModalSub" class="modal-sub">Save deals to your personal watchlist across sessions.</p>
+        </div>
+        <button id="closeAuthModalBtn" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="authForm" class="modal-body auth-form">
+        <div id="usernameFieldGroup" class="form-group hidden">
+          <label for="authUsername">Username</label>
+          <input type="text" id="authUsername" placeholder="e.g., HardwareHunter" />
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="At least 6 characters" />
+        </div>
+
+        <p id="authErrorMsg" class="auth-error hidden"></p>
+
+        <button type="submit" id="authSubmitBtn" class="btn-primary full-width">Log In</button>
+
+        <p class="auth-switch">
+          <span id="authSwitchPrompt">Don't have an account?</span>
+          <button type="button" id="switchAuthModeBtn" class="link-btn">Create one</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
