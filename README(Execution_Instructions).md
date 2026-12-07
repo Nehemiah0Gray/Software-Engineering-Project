@@ -1,5 +1,5 @@
 This is the direct guide on how to run this project
-1. Download and extract the zipped release into a folder
+1. Download and extract the zipped release folder
 2. Open your terminal and run cd techDeals (alternatively, you can right-click an empty space in the techDeals folder and use the Open Terminal function, and if you do, skip to 3)
 3. To be sure that Node is installed, first run npm install in the directory (this will create and populate the node_modules folder)
 4. Run npm.cmd start
