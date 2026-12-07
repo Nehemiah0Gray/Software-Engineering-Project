@@ -1,0 +1,40 @@
+  <!-- Modal: Multi-Retailer Price Check & Store Links -->
+  <!-- Snipept for retailer information -->
+  <div id="trendModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategoryBadge" class="badge-cat">RAM</span>
+          <h2 id="modalTitle">Component Name</h2>
+          <p id="modalSubtitle" class="modal-sub">ASIN | Benchmark</p>
+        </div>
+        <button id="closeModalBtn" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="panel">
+          <h3>Cross-Retailer Price Check</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Retailer</th>
+                <th>Price</th>
+                <th>Availability</th>
+                <th>Store Link</th>
+              </tr>
+            </thead>
+            <tbody id="retailerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-price-summary">
+          <span>Live Amazon Price: <strong id="modalAmazonPrice">$0.00</strong></span>
+        </div>
+        <a id="modalAmazonLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-amazon">
+          Open Product on Amazon &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
